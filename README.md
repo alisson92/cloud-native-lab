@@ -42,6 +42,10 @@ and Operations (Airflow ETL + kube-prometheus-stack observability) are done
 and merged, and the Phase 7 exit gate (nightly DAG produces a report,
 dashboards live) was verified on a Kind cluster.
 
+**Validation scope:** everything above was validated on a local Kind
+cluster. The GCP/GKE Terraform under `terraform/` is written but has not
+been applied yet; cloud validation is planned.
+
 ## Architecture
 
 Everything below `gitops/` is reconciled by Argo CD from a single
@@ -215,7 +219,8 @@ gitops/         # Everything Argo CD reconciles
                 # strimzi, airflow, kube-prometheus-stack)
   data/         # Data workloads (postgres, redis, rabbitmq, kafka, airflow)
   services/     # Application workloads (backend, bff, frontend, worker)
-apps/           # Application source code, one directory per service
+apps/           # Demo application source code, one directory per service
+                # (minimal; the platform is the focus)
 docs/           # Vision, architecture, phases, conventions, ADRs, phase logs
 scripts/        # Operational scripts (Vault one-time init/bootstrap, unseal)
 ```
