@@ -43,8 +43,9 @@ and merged, and the Phase 7 exit gate (nightly DAG produces a report,
 dashboards live) was verified on a Kind cluster.
 
 **Validation scope:** everything above was validated on a local Kind
-cluster. The GCP/GKE Terraform under `terraform/` is written but has not
-been applied yet; cloud validation is planned.
+cluster, except the Foundation phase: the GCP/GKE Terraform under
+`terraform/` is written but has not been applied yet. Cloud validation is
+planned.
 
 ## Architecture
 
@@ -271,12 +272,12 @@ any cloud spend, per
    and
    [`docs/adr/022-vault-standalone-file-storage.md`](docs/adr/022-vault-standalone-file-storage.md).
 
-   3b. **After any `vault-0` restart**, Vault comes back up sealed but with
-       all data intact — unseal it instead of re-bootstrapping:
+   **3b. After any `vault-0` restart**, Vault comes back up sealed but with
+   all data intact — unseal it instead of re-bootstrapping:
 
-       ```sh
-       ./scripts/unseal-vault.sh
-       ```
+   ```sh
+   ./scripts/unseal-vault.sh
+   ```
 
 4. **Wait for everything to sync**
 
@@ -335,7 +336,7 @@ any cloud spend, per
    kind delete cluster --name cloud-native-lab
    ```
 
-For the full sequence including GKE, see
+For the GKE sequence (not yet applied), see
 [`terraform/README.md`](terraform/README.md).
 
 ## Documentation map
